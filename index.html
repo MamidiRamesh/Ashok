@@ -1,10 +1,121 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My Dummy Website</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SFMC Custom CloudPage</title>
+    
+    %%[
+        /* 
+           AMPScript Execution Block
+           Place any data lookups, upserts, or form processing logic here.
+        */
+        SET @pageTitle = "Welcome to Our Preference Center"
+    ]%%
+
+    <style>
+        /* Modern, Clean UI Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f4f6f9;
+            color: #333333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            background: #ffffff;
+            max-width: 500px;
+            width: 100%;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: #0070d2; /* Salesforce Blue */
+        }
+        p {
+            font-size: 14px;
+            color: #666666;
+            margin-bottom: 24px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        input[type="text"],
+        input[type="email"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dddddd;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+        input[type="text"]:focus,
+        input[type="email"]:focus {
+            border-color: #0070d2;
+            outline: none;
+        }
+        .btn-submit {
+            width: 100%;
+            background-color: #0070d2;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-submit:hover {
+            background-color: #005fb2;
+        }
+    </style>
 </head>
 <body>
-    <h1>Hello World!</h1>
-    <p>This website is hosted on GitHub Pages.</p>
+
+    <div class="container">
+        <h1>%%=v(@pageTitle)=%%</h1>
+        <p>Please update your details below to remain connected.</p>
+        
+        <!-- 
+           The form posts back to the exact same page. 
+           RequestParameter() in AMPScript can then grab the inputs on submission.
+        -->
+        <form action="%%=RequestParameter('PAGEURL')=%%" method="POST">
+            
+            <div class="form-group">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" name="firstName" placeholder="John" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="john.doe@example.com" required>
+            </div>
+            
+            <!-- Pass hidden values if context tracking is needed -->
+            <input type="hidden" name="submitted" value="true">
+            
+            <button type="submit" class="btn-submit">Update Preferences</button>
+        </form>
+    </div>
+
 </body>
 </html>
